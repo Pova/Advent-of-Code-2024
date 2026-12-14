@@ -82,4 +82,33 @@ for page in incorrect_pages:
     print(page)
     part_2_sum += int(page[int((len(page)-1)/2)])
         
-print(part_2_sum)
+print(part_2_sum)from utils import create_input_data
+
+input_data = create_input_data(5, real_data = False)
+
+empty_idx = input_data.index('')
+
+rule_strings = input_data[:empty_idx]
+
+after_rules = {} # 
+before_rules = {} # 
+
+for rule in rule_strings:
+    
+    rule_split = rule.split("|")
+    
+    before = rule_split[0]
+    after = rule_split[1]
+    
+    if after not in after_rules:
+        after_rules[after] = [before]
+    else:
+        after_rules[after].append(before)
+        
+    if before not in before_rules:
+        before_rules[before] = [after]
+    else:
+        before_rules[before].append(after)
+
+updates = input_data[empty_idx+1:]
+
